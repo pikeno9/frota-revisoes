@@ -67,3 +67,13 @@ main { flex: 1; min-height: 0; padding: 16px 24px; outline: none; }
 .tabela th.num, .tabela td.num { text-align: right; }
 .tabela-rolagem { overflow: auto; background: var(--cartao); border-radius: var(--raio); }
 .ponto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+
+/* Celular (29/12/2026): toque sem o flash cinza e sem a espera do zoom duplo,
+   janela aberta nao rola a pagina de tras, e campo com letra de 16 para o
+   iPhone nao dar zoom ao tocar (--zz e o zoom da tela, quando ela tem). */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, [role="button"], label, summary, input, select, textarea { touch-action: manipulation; }
+dialog, [role="dialog"], [aria-modal="true"] { overscroll-behavior: contain; }
+@media (pointer: coarse) and (max-width: 899px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea { font-size: calc(16px / var(--zz, 1)) !important; }
+}
