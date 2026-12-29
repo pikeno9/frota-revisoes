@@ -89,8 +89,7 @@ function animar(g, bs, k, de, ativo, parado, velho) {
       l += sobra / 2;
       d -= sobra / 2;
     }
-    const aperta = risco ? 0 : Math.min(alto * 0.08, Math.max(0, d - l - natural) * 0.05);
-    cam.style.clipPath = `inset(${topo + aperta}px ${x1 - dentro(d)}px ${FORA + aperta}px ${dentro(l) - x0}px round ${risco ? 1 : Math.min(raio, alto / 2)}px)`;
+    cam.style.clipPath = `inset(${topo}px ${x1 - dentro(d)}px ${FORA}px ${dentro(l) - x0}px round ${risco ? 1 : Math.min(raio, alto / 2)}px)`;
   };
   desenhar(0);
   if (!risco)
@@ -140,7 +139,8 @@ function ligarDesliza(seletor) {
     const qual = [...document.querySelectorAll(seletor)].indexOf(g);
     const de = caixa(antes);
     const ativo = visual(antes);
-    const parado = visual(b);
+    const neutro = bs.find((x) => x !== b && x !== antes && !x.matches(":hover, :active, :focus-visible"));
+    const parado = visual(neutro ?? b);
     const ate = performance.now() + 500;
     const olhar = () => {
       const g2 = document.querySelectorAll(seletor)[qual];
