@@ -13,7 +13,16 @@ const suave = (x) => {
 const FORA = 14;
 const caixa = (e) => {
   const r = e.getBoundingClientRect();
-  return { l: r.left, r: r.right, t: r.top, b: r.bottom };
+  const t = getComputedStyle(e).transform;
+  if (!t || t === "none") return { l: r.left, r: r.right, t: r.top, b: r.bottom };
+  const m = new DOMMatrixReadOnly(t);
+  const sx = Math.hypot(m.a, m.b) || 1;
+  const sy = Math.hypot(m.c, m.d) || 1;
+  const mx = (r.left + r.right) / 2;
+  const my = (r.top + r.bottom) / 2;
+  const w = r.width / sx / 2;
+  const h = r.height / sy / 2;
+  return { l: mx - w, r: mx + w, t: my - h, b: my + h };
 };
 const escala = (e) => e.offsetWidth ? e.getBoundingClientRect().width / e.offsetWidth : 1;
 const zoomDe = (e) => e.currentCSSZoom ?? escala(e);
@@ -100,7 +109,7 @@ function animar(g, bs, k, de, ativo, parado, velho) {
       cam.append(d);
     });
   const anims = [];
-  const quieto = risco ? { borderBottomColor: "transparent" } : { backgroundColor: parado.fundo, backgroundImage: parado.imagem, boxShadow: parado.sombra, borderColor: parado.borda, color: parado.cor };
+  const quieto = risco ? { borderBottomColor: "transparent", transform: "none" } : { backgroundColor: parado.fundo, backgroundImage: parado.imagem, boxShadow: parado.sombra, borderColor: parado.borda, color: parado.cor, transform: "none" };
   for (const b of /* @__PURE__ */ new Set([bs[k], velho])) if (b.isConnected) anims.push(b.animate([quieto, quieto], { duration: 1e6 }));
   document.body.append(cam);
   const fim = () => {
